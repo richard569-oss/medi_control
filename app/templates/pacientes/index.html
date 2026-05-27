@@ -2,65 +2,56 @@
 
 {% block content %}
 
-<div class="card shadow-lg border-0">
+<div class="card shadow-lg">
 
-    <div class="card-header bg-success text-white p-4">
+    <div class="card-header bg-success text-white">
 
-        <div class="d-flex justify-content-between align-items-center">
-
-            <h2 class="mb-0">
-                🧑 Lista de Pacientes
-            </h2>
-
-            <span class="badge bg-light text-dark fs-6">
-                Total: {{ pacientes|length }}
-            </span>
-
-        </div>
+        <h2>🧑 Pacientes</h2>
 
     </div>
 
     <div class="card-body bg-white">
 
-        <table class="table table-hover table-bordered align-middle">
+        <a href="/pacientes/crear" class="btn btn-success mb-3">
+            Agregar Paciente
+        </a>
 
-            <thead class="table-success">
+        <table class="table table-bordered table-hover">
 
-                <tr class="text-center">
+            <tr>
+                <th>ID</th>
+                <th>Nombre</th>
+                <th>Teléfono</th>
+                <th>Acciones</th>
+            </tr>
 
-                    <th>ID</th>
-                    <th>Nombre</th>
-                    <th>Teléfono</th>
+            {% for paciente in pacientes %}
 
-                </tr>
+            <tr>
 
-            </thead>
+                <td>{{ paciente.id }}</td>
+                <td>{{ paciente.nombre }}</td>
+                <td>{{ paciente.telefono }}</td>
 
-            <tbody>
+                <td>
 
-                {% for paciente in pacientes %}
+                    <a
+                    href="/pacientes/editar/{{ paciente.id }}"
+                    class="btn btn-warning btn-sm">
+                        Editar
+                    </a>
 
-                <tr class="text-center">
+                    <a
+                    href="/pacientes/eliminar/{{ paciente.id }}"
+                    class="btn btn-danger btn-sm">
+                        Eliminar
+                    </a>
 
-                    <td>
-                        <span class="badge bg-dark">
-                            {{ paciente.id }}
-                        </span>
-                    </td>
+                </td>
 
-                    <td class="fw-bold">
-                        {{ paciente.nombre }}
-                    </td>
+            </tr>
 
-                    <td>
-                        📞 {{ paciente.telefono }}
-                    </td>
-
-                </tr>
-
-                {% endfor %}
-
-            </tbody>
+            {% endfor %}
 
         </table>
 

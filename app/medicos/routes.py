@@ -1,7 +1,9 @@
-from flask import render_template
+from flask import render_template, request, redirect, url_for
 from app.medicos import bp_medicos
 from app.models.medico import Medico
+from app.extensions import db
 
+# LISTAR
 @bp_medicos.route('/')
 def index():
 
@@ -11,3 +13,52 @@ def index():
         'medicos/index.html',
         medicos=medicos
     )
+
+# CREAR
+@bp_medicos.route('/crear', methods=['GET', 'POST'])
+def crear():
+
+    if request.method == 'POST':
+
+        nuevo = Medico(
+            nombre=request.form['nombre'],
+            especialidad=request.form['especialidad']
+        )
+
+        db.session.add(nuevo)
+        db.session.commit()
+
+        return redirect(url_for('medicos.index'))
+
+    return render_template('medicos/crear.html')
+
+# EDITAR
+@bp_medicos.route('/editar/<int:id>', methods=['GET', 'POST'])
+def editar(id):
+
+    medico = Medico.query.get_or_404(id)
+
+    if request.method == 'POST':
+
+        medico.nombre = request.form['nombre']
+        medico.especialidad = request.form['especialidad']
+
+        db.session.commit()
+
+        return redirect(url_for('medicos.index'))
+
+    return render_template(
+        'medicos/editar.html',
+        medico=medico
+    )
+
+# ELIMINAR
+@bp_medicos.route('/eliminar/<int:id>')
+def eliminar(id):
+
+    medico = Medico.query.get_or_404(id)
+
+    db.session.delete(medico)
+    db.session.commit()
+
+    return redirect(url_for('medicos.index'))

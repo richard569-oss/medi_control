@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="card p-4">
+
+    <h2>Editar Cita</h2>
+
+    <form method="POST">
+
+        <input
+        type="text"
+        name="fecha"
+        value="{{ cita.fecha }}"
+        class="form-control mb-3">
+
+        <input
+        type="text"
+        name="hora"
+        value="{{ cita.hora }}"
+        class="form-control mb-3">
+
+        <input
+        type="number"
+        name="medico_id"
+        value="{{ cita.medico_id }}"
+        class="form-control mb-3">
+
+        <input
+        type="number"
+        name="paciente_id"
+        value="{{ cita.paciente_id }}"
+        class="form-control mb-3">
+
+        <button class="btn btn-warning">
+            Actualizar
+        </button>
+
+    </form>
+
+</div>
+
+{% endblock %}

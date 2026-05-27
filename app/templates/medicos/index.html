@@ -4,43 +4,54 @@
 
 <div class="card shadow-lg">
 
-    <div class="card-header bg-primary text-white p-4">
+    <div class="card-header bg-primary text-white">
 
-        <h2>
-            👨‍⚕️ Lista de Médicos
-        </h2>
+        <h2>👨‍⚕️ Médicos</h2>
 
     </div>
 
     <div class="card-body bg-white">
 
-        <table class="table table-hover table-bordered align-middle">
+        <a href="/medicos/crear" class="btn btn-success mb-3">
+            Agregar Médico
+        </a>
 
-            <thead class="table-dark">
+        <table class="table table-bordered table-hover">
 
-                <tr>
-                    <th>ID</th>
-                    <th>Nombre</th>
-                    <th>Especialidad</th>
-                </tr>
+            <tr>
+                <th>ID</th>
+                <th>Nombre</th>
+                <th>Especialidad</th>
+                <th>Acciones</th>
+            </tr>
 
-            </thead>
+            {% for medico in medicos %}
 
-            <tbody>
+            <tr>
 
-                {% for medico in medicos %}
+                <td>{{ medico.id }}</td>
+                <td>{{ medico.nombre }}</td>
+                <td>{{ medico.especialidad }}</td>
 
-                <tr>
+                <td>
 
-                    <td>{{ medico.id }}</td>
-                    <td>{{ medico.nombre }}</td>
-                    <td>{{ medico.especialidad }}</td>
+                    <a
+                    href="/medicos/editar/{{ medico.id }}"
+                    class="btn btn-warning btn-sm">
+                        Editar
+                    </a>
 
-                </tr>
+                    <a
+                    href="/medicos/eliminar/{{ medico.id }}"
+                    class="btn btn-danger btn-sm">
+                        Eliminar
+                    </a>
 
-                {% endfor %}
+                </td>
 
-            </tbody>
+            </tr>
+
+            {% endfor %}
 
         </table>
 

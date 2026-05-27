@@ -2,75 +2,60 @@
 
 {% block content %}
 
-<div class="card shadow-lg border-0">
+<div class="card shadow-lg">
 
-    <div class="card-header bg-warning text-dark p-4">
+    <div class="card-header bg-warning">
 
-        <div class="d-flex justify-content-between align-items-center">
-
-            <h2 class="mb-0">
-                📅 Lista de Citas Médicas
-            </h2>
-
-            <span class="badge bg-dark fs-6">
-                Total: {{ citas|length }}
-            </span>
-
-        </div>
+        <h2>📅 Citas</h2>
 
     </div>
 
     <div class="card-body bg-white">
 
-        <table class="table table-hover table-bordered align-middle">
+        <a href="/citas/crear" class="btn btn-success mb-3">
+            Agregar Cita
+        </a>
 
-            <thead class="table-dark">
+        <table class="table table-bordered table-hover">
 
-                <tr class="text-center">
+            <tr>
+                <th>ID</th>
+                <th>Fecha</th>
+                <th>Hora</th>
+                <th>Medico ID</th>
+                <th>Paciente ID</th>
+                <th>Acciones</th>
+            </tr>
 
-                    <th>ID</th>
-                    <th>Fecha</th>
-                    <th>Hora</th>
-                    <th>Médico ID</th>
-                    <th>Paciente ID</th>
+            {% for cita in citas %}
 
-                </tr>
+            <tr>
 
-            </thead>
+                <td>{{ cita.id }}</td>
+                <td>{{ cita.fecha }}</td>
+                <td>{{ cita.hora }}</td>
+                <td>{{ cita.medico_id }}</td>
+                <td>{{ cita.paciente_id }}</td>
 
-            <tbody>
+                <td>
 
-                {% for cita in citas %}
+                    <a
+                    href="/citas/editar/{{ cita.id }}"
+                    class="btn btn-warning btn-sm">
+                        Editar
+                    </a>
 
-                <tr class="text-center">
+                    <a
+                    href="/citas/eliminar/{{ cita.id }}"
+                    class="btn btn-danger btn-sm">
+                        Eliminar
+                    </a>
 
-                    <td>
-                        <span class="badge bg-primary">
-                            {{ cita.id }}
-                        </span>
-                    </td>
+                </td>
 
-                    <td class="fw-bold">
-                        {{ cita.fecha }}
-                    </td>
+            </tr>
 
-                    <td>
-                        ⏰ {{ cita.hora }}
-                    </td>
-
-                    <td>
-                        👨‍⚕️ {{ cita.medico_id }}
-                    </td>
-
-                    <td>
-                        🧑 {{ cita.paciente_id }}
-                    </td>
-
-                </tr>
-
-                {% endfor %}
-
-            </tbody>
+            {% endfor %}
 
         </table>
 
