@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="card shadow-lg border-0">
+
+    <div class="card-header bg-success text-white p-4">
+
+        <div class="d-flex justify-content-between align-items-center">
+
+            <h2 class="mb-0">
+                🧑 Lista de Pacientes
+            </h2>
+
+            <span class="badge bg-light text-dark fs-6">
+                Total: {{ pacientes|length }}
+            </span>
+
+        </div>
+
+    </div>
+
+    <div class="card-body bg-white">
+
+        <table class="table table-hover table-bordered align-middle">
+
+            <thead class="table-success">
+
+                <tr class="text-center">
+
+                    <th>ID</th>
+                    <th>Nombre</th>
+                    <th>Teléfono</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for paciente in pacientes %}
+
+                <tr class="text-center">
+
+                    <td>
+                        <span class="badge bg-dark">
+                            {{ paciente.id }}
+                        </span>
+                    </td>
+
+                    <td class="fw-bold">
+                        {{ paciente.nombre }}
+                    </td>
+
+                    <td>
+                        📞 {{ paciente.telefono }}
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}

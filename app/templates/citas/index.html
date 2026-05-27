@@ -1,0 +1,81 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="card shadow-lg border-0">
+
+    <div class="card-header bg-warning text-dark p-4">
+
+        <div class="d-flex justify-content-between align-items-center">
+
+            <h2 class="mb-0">
+                📅 Lista de Citas Médicas
+            </h2>
+
+            <span class="badge bg-dark fs-6">
+                Total: {{ citas|length }}
+            </span>
+
+        </div>
+
+    </div>
+
+    <div class="card-body bg-white">
+
+        <table class="table table-hover table-bordered align-middle">
+
+            <thead class="table-dark">
+
+                <tr class="text-center">
+
+                    <th>ID</th>
+                    <th>Fecha</th>
+                    <th>Hora</th>
+                    <th>Médico ID</th>
+                    <th>Paciente ID</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for cita in citas %}
+
+                <tr class="text-center">
+
+                    <td>
+                        <span class="badge bg-primary">
+                            {{ cita.id }}
+                        </span>
+                    </td>
+
+                    <td class="fw-bold">
+                        {{ cita.fecha }}
+                    </td>
+
+                    <td>
+                        ⏰ {{ cita.hora }}
+                    </td>
+
+                    <td>
+                        👨‍⚕️ {{ cita.medico_id }}
+                    </td>
+
+                    <td>
+                        🧑 {{ cita.paciente_id }}
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}
